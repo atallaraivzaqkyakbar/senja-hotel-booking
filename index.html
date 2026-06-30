@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senja Hotel — Liburan Jadi Lebih Nyaman</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">Senja<span>.</span></div>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      <p>Menyiapkan kamar terbaik untukmu...</p>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">Senja<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kamar">Kamar</a>
+        <a href="#fasilitas">Fasilitas</a>
+        <a href="#promo">Promo</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Ganti mode terang/gelap">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <a href="#booking" class="btn btn-primary nav-cta">Booking Sekarang</a>
+        <button id="hamburger" class="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO / HOME ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1600&auto=format&fit=crop" alt="Pemandangan hotel mewah saat senja" loading="lazy">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content fade-in-up">
+      <p class="hero-eyebrow">Senja Hotel & Resort</p>
+      <h1>Yuk cari kamar favoritmu,<br>untuk liburan yang lebih nyaman</h1>
+      <p class="hero-desc">Tempat istirahat yang tenang, ditemani secangkir kopi dan pemandangan senja yang bikin betah berlama-lama.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Booking Sekarang</a>
+        <a href="#kamar" class="btn btn-ghost">Lihat Pilihan Kamar</a>
+      </div>
+    </div>
+    <a href="#tentang" class="scroll-down" aria-label="Gulir ke bawah">↓</a>
+  </section>
+
+  <!-- ===== TENTANG HOTEL ===== -->
+  <section id="tentang" class="section tentang">
+    <div class="container grid-2">
+      <div class="tentang-img reveal">
+        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=1200&auto=format&fit=crop" alt="Lobi hotel yang nyaman" loading="lazy">
+      </div>
+      <div class="tentang-text reveal">
+        <p class="eyebrow">Tentang Kami</p>
+        <h2>Bukan sekadar tempat menginap</h2>
+        <p>Senja Hotel berdiri sejak 2010 dengan satu tujuan sederhana: bikin tamu betah seperti di rumah sendiri. Dikelilingi taman hijau dan udara yang sejuk, setiap sudut hotel kami dirancang supaya kamu bisa benar-benar istirahat.</p>
+        <p>Dari kamar yang cozy sampai pelayanan yang ramah, kami percaya liburan terbaik dimulai dari tempat menginap yang nyaman.</p>
+        <div class="stats">
+          <div class="stat"><strong>14+</strong><span>Tahun beroperasi</span></div>
+          <div class="stat"><strong>120</strong><span>Kamar nyaman</span></div>
+          <div class="stat"><strong>4.9</strong><span>Rating tamu</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PILIHAN KAMAR ===== -->
+  <section id="kamar" class="section kamar">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pilihan Kamar</p>
+        <h2>Kamar mana yang cocok buatmu?</h2>
+        <p class="section-desc">Semua kamar kami didesain biar kamu betah, tinggal pilih sesuai kebutuhan dan budget liburanmu.</p>
+      </div>
+
+      <div class="room-controls reveal">
+        <div class="search-box">
+          <input type="text" id="roomSearch" placeholder="Cari nama kamar, misal: Deluxe...">
+        </div>
+        <div class="filter-box" id="filterBox">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="standard">Standard</button>
+          <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+          <button class="filter-btn" data-filter="suite">Suite</button>
+        </div>
+      </div>
+
+      <div class="room-grid" id="roomGrid">
+        <!-- Room cards akan di-generate oleh JavaScript -->
+      </div>
+      <p id="roomEmpty" class="room-empty" hidden>Yah, kamar yang kamu cari nggak ketemu. Coba kata kunci lain ya.</p>
+    </div>
+  </section>
+
+  <!-- ===== FASILITAS ===== -->
+  <section id="fasilitas" class="section fasilitas">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Fasilitas</p>
+        <h2>Semua ada, biar liburanmu lengkap</h2>
+      </div>
+      <div class="fasilitas-grid">
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">🏊</span>
+          <h3>Kolam Renang</h3>
+          <p>Kolam renang outdoor dengan pemandangan taman, buka dari pagi sampai malam.</p>
+        </div>
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">📶</span>
+          <h3>WiFi Gratis</h3>
+          <p>Internet kencang di seluruh area hotel, cocok buat kerja sambil healing.</p>
+        </div>
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">🍳</span>
+          <h3>Sarapan Gratis</h3>
+          <p>Menu sarapan lokal dan internasional, sudah termasuk di setiap pemesanan.</p>
+        </div>
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">🚗</span>
+          <h3>Parkir Luas</h3>
+          <p>Area parkir aman dan luas, gratis untuk semua tamu yang menginap.</p>
+        </div>
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">💆</span>
+          <h3>Spa & Pijat</h3>
+          <p>Lepas penat setelah perjalanan jauh dengan layanan spa profesional kami.</p>
+        </div>
+        <div class="fasilitas-card reveal">
+          <span class="fasilitas-icon">🐾</span>
+          <h3>Ramah Hewan</h3>
+          <p>Bawa peliharaan kesayanganmu, kami sediakan kamar khusus pet-friendly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO SPESIAL ===== -->
+  <section id="promo" class="section promo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Promo Spesial</p>
+        <h2>Lagi ada diskon, jangan sampai kelewatan</h2>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card reveal">
+          <div class="promo-badge">Hemat 25%</div>
+          <h3>Staycation Akhir Pekan</h3>
+          <p>Booking minimal 2 malam di akhir pekan, langsung dapat potongan harga spesial.</p>
+          <a href="#booking" class="btn btn-secondary">Klaim Promo</a>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-badge">Hemat 30%</div>
+          <h3>Bulan Madu Romantis</h3>
+          <p>Paket khusus pasangan baru menikah, lengkap dengan dekorasi kamar dan dinner candle light.</p>
+          <a href="#booking" class="btn btn-secondary">Klaim Promo</a>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-badge">Hemat 15%</div>
+          <h3>Liburan Keluarga</h3>
+          <p>Booking 2 kamar atau lebih untuk keluarga, dapat sarapan gratis untuk semua anggota.</p>
+          <a href="#booking" class="btn btn-secondary">Klaim Promo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONI ===== -->
+  <section id="testimoni" class="section testimoni">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Testimoni</p>
+        <h2>Kata mereka yang sudah menginap</h2>
+      </div>
+      <div class="testimoni-grid">
+        <div class="testimoni-card reveal">
+          <p class="testimoni-text">"Kamarnya bersih banget dan staff-nya ramah, bikin liburan keluarga jadi lebih nyaman dari yang dibayangkan."</p>
+          <div class="testimoni-author">
+            <div class="avatar">RA</div>
+            <div><strong>Rani A.</strong><span>Jakarta</span></div>
+          </div>
+        </div>
+        <div class="testimoni-card reveal">
+          <p class="testimoni-text">"Pemandangan dari kamar Deluxe-nya juara, sarapannya juga enak-enak. Pasti balik lagi ke sini."</p>
+          <div class="testimoni-author">
+            <div class="avatar">DP</div>
+            <div><strong>Dimas P.</strong><span>Pekanbaru</span></div>
+          </div>
+        </div>
+        <div class="testimoni-card reveal">
+          <p class="testimoni-text">"Proses booking-nya gampang banget, check-in cepat, dan kamarnya wangi. Recommended!"</p>
+          <div class="testimoni-author">
+            <div class="avatar">SN</div>
+            <div><strong>Sinta N.</strong><span>Bandung</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Mungkin kamu mau tanya ini</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question">Jam berapa waktu check-in dan check-out? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Check-in mulai jam 14:00 dan check-out paling lambat jam 12:00 siang. Kalau mau early check-in, boleh hubungi kami dulu ya.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah bisa membatalkan booking? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Bisa banget. Pembatalan gratis kalau dilakukan minimal 2 hari sebelum tanggal check-in.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah sarapan sudah termasuk di harga kamar? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Sudah, semua tipe kamar sudah termasuk sarapan gratis untuk 2 orang.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah hotel menerima hewan peliharaan? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Tentu, kami punya beberapa kamar khusus pet-friendly. Tinggal info ke kami pas booking ya.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Bagaimana cara pembayarannya? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Pembayaran bisa dilakukan di tempat saat check-in, atau transfer terlebih dahulu untuk mengamankan kamar pilihanmu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM BOOKING ===== -->
+  <section id="booking" class="section booking">
+    <div class="container grid-2">
+      <div class="booking-info reveal">
+        <p class="eyebrow">Form Booking</p>
+        <h2>Pesan kamarmu sekarang</h2>
+        <p>Isi data di samping, nanti tim kami yang akan menghubungi kamu untuk konfirmasi. Gampang dan cepat kok!</p>
+        <ul class="booking-points">
+          <li>✓ Konfirmasi cepat dalam 1x24 jam</li>
+          <li>✓ Tanpa biaya tambahan tersembunyi</li>
+          <li>✓ Bisa dibatalkan gratis H-2</li>
+        </ul>
+      </div>
+
+      <form id="bookingForm" class="booking-form reveal" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="namaTamu">Nama Lengkap</label>
+            <input type="text" id="namaTamu" placeholder="Nama kamu">
+            <span class="error-msg" id="err-nama"></span>
+          </div>
+          <div class="form-group">
+            <label for="emailTamu">Email</label>
+            <input type="email" id="emailTamu" placeholder="email@contoh.com">
+            <span class="error-msg" id="err-email"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="teleponTamu">Nomor Telepon</label>
+            <input type="tel" id="teleponTamu" placeholder="08xxxxxxxxxx">
+            <span class="error-msg" id="err-telepon"></span>
+          </div>
+          <div class="form-group">
+            <label for="tipeKamar">Tipe Kamar</label>
+            <select id="tipeKamar">
+              <option value="">Pilih tipe kamar</option>
+              <option value="standard">Standard — Rp450.000/malam</option>
+              <option value="deluxe">Deluxe — Rp750.000/malam</option>
+              <option value="suite">Suite — Rp1.250.000/malam</option>
+            </select>
+            <span class="error-msg" id="err-tipe"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkIn">Tanggal Check-in</label>
+            <input type="date" id="checkIn">
+            <span class="error-msg" id="err-checkin"></span>
+          </div>
+          <div class="form-group">
+            <label for="checkOut">Tanggal Check-out</label>
+            <input type="date" id="checkOut">
+            <span class="error-msg" id="err-checkout"></span>
+          </div>
+        </div>
+
+        <div class="booking-summary" id="bookingSummary" hidden>
+          <div class="summary-row"><span>Lama menginap</span><strong id="sumMalam">0 malam</strong></div>
+          <div class="summary-row"><span>Harga per malam</span><strong id="sumHarga">Rp0</strong></div>
+          <div class="summary-row total"><span>Estimasi total</span><strong id="sumTotal">Rp0</strong></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Kirim Booking</button>
+        <p class="form-success" id="formSuccess" hidden>Booking-mu berhasil terkirim! Tim kami akan segera menghubungi kamu 🎉</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section id="kontak" class="section kontak">
+    <div class="container grid-2">
+      <div class="kontak-text reveal">
+        <p class="eyebrow">Kontak</p>
+        <h2>Ada pertanyaan? Hubungi kami</h2>
+        <div class="kontak-item"><span>📍</span><p>Jl. Sudirman No. 88, Pekanbaru, Riau, Indonesia</p></div>
+        <div class="kontak-item"><span>📞</span><p>(0761) 123-4567</p></div>
+        <div class="kontak-item"><span>✉️</span><p>halo@senjahotel.id</p></div>
+        <div class="kontak-item"><span>🕒</span><p>Layanan tamu siap 24 jam setiap hari</p></div>
+      </div>
+      <div class="kontak-map reveal">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="Area hotel di malam hari" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo">Senja<span>.</span></a>
+        <p>Tempat istirahat yang bikin liburanmu makin berkesan.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <a href="#tentang">Tentang</a>
+        <a href="#kamar">Kamar</a>
+        <a href="#fasilitas">Fasilitas</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Ikuti Kami</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Senja Hotel & Resort. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- ===== MODAL DETAIL KAMAR ===== -->
+  <div class="modal-overlay" id="roomModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-content">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal-features" id="modalFeatures"></ul>
+        <div class="modal-footer">
+          <strong id="modalPrice"></strong>
+          <a href="#booking" class="btn btn-primary" id="modalBookBtn">Booking Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
